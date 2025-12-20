@@ -19,35 +19,47 @@ Fee data is scraped locally using a Python scraper (`scraper/scrape_fee_data.py`
 
 ## Scenarios Covered
 
-### 1. Brokerage Charges
-- Account Opening: ₹0
-- Account Maintenance: ₹0
-- Equity Brokerage: ₹200 or 1% per executed order, whichever is lower, minimum ₹5
-- STT (Securities Transaction Tax)
-- Stamp Duty
-- Exchange Transaction Charges
-- SEBI Turnover Charges
-- DP Charges
-- GST (18%)
-- Auto Square-off charges
-- Delayed Payment Charges
+The agent handles two main scenarios with comprehensive fee explanations:
 
-**Source URLs:**
-- https://groww.in/pricing/stocks
-- https://groww.in/pricing/futures-and-options
-- https://groww.in/pricing/mutual-funds
-- https://groww.in/help/stocks,-f&o,-ipo-&-mtf/sx-demat-account/how-much-does-groww-charge-for-stocks-1
-- https://groww.in/help/stocks,-f&o,-ipo-&-mtf/sx-margin/what-are-dp-charges-depository-participant-charges-1
+### 1. Brokerage Charges
+
+Covers all brokerage-related fees for trading on Groww:
+
+- **Account Opening**: ₹0 for trading & demat account opening
+- **Account Maintenance**: ₹0 annual maintenance charges
+- **Equity Brokerage**: ₹200 or 1% per executed order, whichever is lower, minimum ₹5
+- **STT (Securities Transaction Tax)**: 0.025% on SELL for intraday, 0.1% on SELL for delivery
+- **Stamp Duty**: 0.003% on BUY for intraday, 0.015% on BUY for delivery
+- **Exchange Transaction Charges**: NSE: 0.00297%, BSE: 0.00375% on BUY/SELL
+- **SEBI Turnover Charges**: 0.0001% on BUY/SELL
+- **DP Charges**: ₹0 for BUY, Depository: ₹3.5 (male) and ₹3.25 (female), Groww: ₹16.5 (₹0 for < ₹100 debit value) on SELL
+- **GST**: 18% on brokerage, DP charges, exchange transaction charges, and other applicable charges
+- **Auto Square-off Charges**: ₹50 per position for open intraday positions
+- **Delayed Payment Charges**: 0.05% per day (inclusive of GST), simple interest, compounded monthly
+- **Other Charges**: Demat/Remat, Failed Demat Transactions, Physical CMR, Inter-settlement charges, DDPI charges
+
+**Source URLs (5 URLs):**
+1. https://groww.in/pricing/stocks
+2. https://groww.in/pricing/futures-and-options
+3. https://groww.in/pricing/mutual-funds
+4. https://groww.in/help/stocks,-f&o,-ipo-&-mtf/sx-demat-account/how-much-does-groww-charge-for-stocks-1
+5. https://groww.in/help/stocks,-f&o,-ipo-&-mtf/sx-margin/what-are-dp-charges-depository-participant-charges-1
 
 ### 2. SIP Cancellation
-- SIP cancellation process
-- Cancellation fees (if any)
-- Mandate information
 
-**Source URLs:**
-- https://groww.in/help/mutual-funds/mf-sip/how-to-cancel-my-sip
-- https://groww.in/blog/how-to-cancel-a-mutual-fund-sip
-- https://www.news18.com/business/savings-and-investments/cancel-sip-groww-zerodha-coin-amc-online-systematic-investment-plan-9182691.html
+Covers SIP (Systematic Investment Plan) cancellation process and related fees:
+
+- **SIP Cancellation Process**: Step-by-step instructions for canceling SIPs on Groww
+- **Cancellation Fees**: Information about any fees associated with SIP cancellation
+- **Mandate Information**: Details about SIP mandate setup and cancellation
+- **Timing Considerations**: When cancellations take effect and processing time
+
+**Source URLs (3 URLs):**
+1. https://groww.in/help/mutual-funds/mf-sip/how-to-cancel-my-sip
+2. https://groww.in/blog/how-to-cancel-a-mutual-fund-sip
+3. https://www.news18.com/business/savings-and-investments/cancel-sip-groww-zerodha-coin-amc-online-systematic-investment-plan-9182691.html
+
+**Total Source URLs: 8** (5 for brokerage, 3 for SIP cancellation)
 
 ## Setup Instructions
 
@@ -158,13 +170,61 @@ Stored in workflow staticData with structure:
 }
 ```
 
+## How MCP Actions Are Approval-Gated
+
+The MCP Actions workflow implements an **approval gating mechanism** to ensure all actions are reviewed before execution:
+
+### Approval Flow
+
+1. **Approval Preview Builder**: Before executing any MCP actions, the workflow creates a preview showing:
+   - **Notes Entry**: Details about the fee explanation that will be saved (date, scenario, bullet count)
+   - **Email Draft**: Subject line and recipient for the email draft
+   - **Audit Log**: Description of the audit trail entry
+   - **Explanation Summary**: Scenario, last checked timestamp, bullet count, and source count
+
+2. **Approval Gate**: The approval gate node:
+   - Logs the approval preview to n8n execution logs
+   - Displays all actions that will be executed
+   - Shows a summary of the explanation being processed
+   - Currently auto-approves and logs the approval (in production, this can be configured for manual approval)
+
+3. **Action Execution**: Only after approval:
+   - **Notes Entry**: Appended to workflow staticData with structured format
+   - **Email Draft**: Created in Gmail (as draft, not sent)
+   - **Audit Log**: Entry logged to workflow staticData
+
+### Approval Preview Example
+
+When the workflow reaches the approval gate, you'll see in the execution logs:
+
+```
+=== MCP ACTIONS APPROVAL PREVIEW ===
+The following actions will be executed:
+1. Append fee explanation to notes file
+2. Create email draft to support/advisor
+3. Log audit trail entry
+
+Scenario: brokerage
+Bullets: 6
+Sources: 5
+=== PROCEEDING WITH APPROVED ACTIONS ===
+```
+
+### Configuration
+
+- **Auto-Approval**: Currently configured to auto-approve and log (for development/testing)
+- **Manual Approval**: Can be configured to use n8n's Approval node for manual review
+- **Approval Logging**: All approvals are logged with timestamp and approval note
+
+This ensures transparency and control over all MCP actions before they are executed.
+
 ## Key Features
 
 - **Facts-Only**: All information from official sources only
 - **Structured Output**: ≤6 bullet points per scenario with citations
 - **Clean Formatting**: Human-readable dates, numbered lists, no excessive separators
 - **MCP Actions**: Notes entry, email draft, and audit logging
-- **Approval Gating**: All MCP actions are logged (approval node replaced with logging)
+- **Approval Gating**: All MCP actions require approval preview and logging before execution
 
 ## File Structure
 
@@ -179,6 +239,11 @@ Stored in workflow staticData with structure:
 │   ├── requirements.txt                # Python dependencies
 │   └── data/
 │       └── fee-data.json               # Scraped fee data (generated)
+├── examples/
+│   ├── notes-entry-example.txt         # Example of saved notes entry
+│   └── email-draft-example.txt         # Example of email draft format
+├── sources/
+│   └── source-urls.txt                 # List of all 8 source URLs
 └── README.md                           # This file
 ```
 

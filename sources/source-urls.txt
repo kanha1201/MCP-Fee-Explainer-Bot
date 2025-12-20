@@ -1,0 +1,18 @@
+Source URLs for Groww Fee Explanation Agent
+
+All 8 official source URLs used for scraping fee information:
+
+BROKERAGE SCENARIO (5 URLs):
+1. https://groww.in/pricing/stocks
+2. https://groww.in/pricing/futures-and-options
+3. https://groww.in/pricing/mutual-funds
+4. https://groww.in/help/stocks,-f&o,-ipo-&-mtf/sx-demat-account/how-much-does-groww-charge-for-stocks-1
+5. https://groww.in/help/stocks,-f&o,-ipo-&-mtf/sx-margin/what-are-dp-charges-depository-participant-charges-1
+
+SIP CANCELLATION SCENARIO (3 URLs):
+6. https://groww.in/help/mutual-funds/mf-sip/how-to-cancel-my-sip
+7. https://groww.in/blog/how-to-cancel-a-mutual-fund-sip
+8. https://www.news18.com/business/savings-and-investments/cancel-sip-groww-zerodha-coin-amc-online-systematic-investment-plan-9182691.html
+
+Total: 8 URLs
+

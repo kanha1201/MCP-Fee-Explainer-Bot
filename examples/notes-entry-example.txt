@@ -1,0 +1,23 @@
+Notes Entry Example - Fee Explanation Saved
+
+Date: 2025-12-17
+Scenario: brokerage
+Last Checked: 14:49:35 17th Dec, 2025
+
+Bullet Points:
+1. Account Opening: ₹0 for trading & demat account opening
+2. Account Maintenance Charges: ₹0 annual maintenance charges
+3. Equity Brokerage: ₹200 or 1% per executed order, whichever is lower, minimum ₹5
+4. STT (Securities Transaction Tax): 0.025% on SELL for intraday, 0.1% on SELL for delivery
+5. Stamp Duty: 0.003% on BUY for intraday, 0.015% on BUY for delivery
+6. DP Charges: ₹0 for BUY, Depository: ₹3.5 (male) and ₹3.25 (female), Groww: ₹16.5 (₹0 for < ₹100 debit value) on SELL
+
+Source Links:
+1. https://groww.in/pricing/stocks
+2. https://groww.in/pricing/futures-and-options
+3. https://groww.in/pricing/mutual-funds
+4. https://groww.in/help/stocks,-f&o,-ipo-&-mtf/sx-demat-account/how-much-does-groww-charge-for-stocks-1
+5. https://groww.in/help/stocks,-f&o,-ipo-&-mtf/sx-margin/what-are-dp-charges-depository-participant-charges-1
+
+Timestamp: 2025-12-17T14:49:35.331623Z
+
